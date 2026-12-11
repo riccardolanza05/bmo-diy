@@ -11,7 +11,7 @@ You talk to it, it answers out loud, shows an animated face and stays on 24/7.
 |---|---|
 | **Electronics** | ✅ Complete, assembled and tested |
 | **Software** | ✅ Complete, running on the Raspberry Pi |
-| **3D-printed shell** | 🚧 To do: the last missing part ([guide, in Italian](docs/stampa-3d.md)) |
+| **3D-printed shell** | ✅ Ready to print, not yet test-fitted ([`case/`](case/), [assembly guide, in Italian](docs/stampa-3d.md)) |
 
 ## What it does
 
@@ -117,11 +117,14 @@ These parts are **not** covered by the MIT License:
   [brenpoly/be-more-agent](https://github.com/brenpoly/be-more-agent), whose images have no explicit licence, and they
   depict the character above. They are shown here only as a preview; the full face art is not in this repository.
 - **The demo videos in [`docs/demo/`](docs/demo/).** They show the character and the face art above.
+- **The 3D enclosure files in [`case/`](case/)** (STL and 3MF). They are derived from
+  [brenpoly's BMO model](https://www.printables.com/model/1582055) and licensed
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), like the original. The scripts in `case/src/` are MIT.
 - **The wake-word models** [`bmo-core/modelli-wake-word/`](bmo-core/modelli-wake-word/) (`bmo1.onnx`, `bmo2.onnx`).
   They were trained with the [openWakeWord](https://github.com/dscripka/openWakeWord) pipeline, whose background and
   negative datasets include non-commercial ones: use them for personal, non-commercial purposes only.
 - **The bundled sounds** in [`bmo-core/src/bmo_core/audio/`](bmo-core/src/bmo_core/audio/) are third-party and
   released under CC0 1.0 ([details](bmo-core/src/bmo_core/audio/LICENZE.md)).
 - **Third-party software, AI models, services and 3D models** that the project uses or points to (Gemini, edge-tts,
-  openWakeWord, yt-dlp, the Printables shells, …) are not part of this repository and keep their own licences and
+  openWakeWord, yt-dlp, other Printables shells, …) are not part of this repository and keep their own licences and
   terms, listed in the [references](docs/riferimenti.md).

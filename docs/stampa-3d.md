@@ -1,8 +1,11 @@
 # Stampa 3D e assemblaggio
 
-Questa è l'unica parte del progetto ancora da realizzare: l'elettronica è completa e funziona fuori dal guscio. Qui
-trovi il metodo previsto; il telaio `bmo_chassis.scad` è ancora da scrivere e dimensioni e parametri vanno confermati
-con i provini.
+> **Novità:** la scocca pronta da stampare è in [`case/`](../case/README.md). È il modello di BMO di brenpoly
+> (Printables 1582055, CC BY-NC 4.0) adattato all'elettronica di bmo-diy, con un alloggiamento per ogni componente,
+> il progetto Bambu Studio su 6 piatti e l'ordine di montaggio. Il resto di questa pagina è il metodo pensato prima:
+> resta valido per parametri di stampa e collaudo, ma per scocca e montaggio fa fede `case/README.md`.
+
+Questa pagina descrive il metodo previsto all'inizio (telaio `bmo_chassis.scad`, mai scritto).
 
 ## La strategia: tre pezzi, zero CAD
 
