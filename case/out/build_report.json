@@ -147,6 +147,10 @@
       "camera vs retainers": 0.0,
       "camera in faceplate (points)": 0
     },
+    "speaker insertion": {
+      "speaker_r sweep vs shell": 0.0,
+      "speaker_l sweep vs shell": 0.0
+    },
     "new parts": {
       "screen_mask vs shell": 0.0,
       "_face_addons vs shell": 0.0,
@@ -161,7 +165,7 @@
   "parts": {
     "body": {
       "watertight": true,
-      "volume_cm3": 206.17,
+      "volume_cm3": 205.3,
       "bounds": [
         [
           -70.0,

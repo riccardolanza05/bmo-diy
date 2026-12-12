@@ -177,11 +177,13 @@ BACK_IN_S = back_shift(BACK_IN)
 # body
 # --------------------------------------------------------------------------------------
 def speaker_cradle(side):
-    """Cradle against one side wall: end walls, z stops and two snap fingers.
+    """Cradle against one side wall: two end walls and four z stops.
 
-    The box goes in sideways (towards the wall) with the faceplate off, and the fingers
-    click behind its back face. Ears at the back corners stay clear (end walls start at
-    1 + 2 mm from the back face, fingers are mid-height)."""
+    The box goes in sideways (towards the wall) with the faceplate off and is held there with
+    double-sided foam tape on its front face. There are no snap fingers: the position of the
+    speaker's mounting ears is not known, and fingers behind the box would be in their way.
+    The end walls start 3 mm in front of the box's back face, so ears up to 3 mm thick at
+    the back corners clear them (the insertion sweep in check_fit tests this)."""
     s = 1 if side > 0 else -1
     yc, zc = SPK_YC, SPK_ZC
     half_l = SPK_L / 2 + SPK_CL / 2
@@ -205,18 +207,6 @@ def speaker_cradle(side):
         y0, y1 = yy(y_in, y_in - e * 2.0)
         parts.append(box(x_back + 3.0, xw, y0, y1, z_floor, zc - SPK_W / 2 - SPK_CL / 2))
         parts.append(box(x_back + 3.0, xw, y0, y1, zc + SPK_W / 2 + SPK_CL / 2, zc + SPK_W / 2 + 2.6))
-        # snap finger: free-standing strip behind the box, rooted on the back plate
-        y0, y1 = yy(y_in, y_out - e * 0.4)
-        parts.append(box(x_back - 2.6, x_back - 0.1, y0, y1, z_floor, zc + 6.0))
-        # its hook (catch face at x_back - 0.1, ramp towards the room)
-        lip = [(x_back - 2.6, y_in), (x_back - 1.1, y_in - e * 1.2), (x_back - 0.1, y_in - e * 1.2),
-               (x_back - 0.1, y_in)]
-        parts.append(prism_xy(lip, zc - 6.0, zc + 6.0))
-        if over_hatch:
-            # a foot ties the finger to the end wall (no back plate under it); printed with
-            # supports from the bed through the hatch opening, below the speaker's ears
-            y0, y1 = yy(y_in, y_out - e * 0.4)
-            parts.append(box(x_back - 2.6, x_back + 4.0, y0, y1, z_floor, z_floor + 3.0))
     cradle = union(parts)
     return cradle if s > 0 else cradle.mirror((1, 0, 0))
 
@@ -433,13 +423,7 @@ def dummies(hat_gap=HAT_GAP):
     d["csi_flat"] = box(cx - 3.0, cx + 3.0, cy0, cy1, zt, zt + 14.0)
     # speakers
     for s, name in ((1, "speaker_r"), (-1, "speaker_l")):
-        xa, xb = WALL_IN - 0.1 - SPK_T, WALL_IN - 0.1
-        if s < 0:
-            xa, xb = -xb, -xa
-        spk = box(xa, xb, SPK_YC - SPK_L / 2, SPK_YC + SPK_L / 2, SPK_ZC - SPK_W / 2, SPK_ZC + SPK_W / 2)
-        ex = (WALL_IN - SPK_T, WALL_IN - SPK_T + 3.0) if s > 0 else (-WALL_IN + SPK_T - 3.0, -WALL_IN + SPK_T)
-        ears = box(ex[0], ex[1], SPK_YC - 50.0, SPK_YC + 50.0, SPK_ZC - 22.5, SPK_ZC + 22.5)
-        d[name] = union([spk, ears])
+        d[name] = union(speaker_boxes(s))
     # LCD: panel, PCB and the PH2.0 plug at the back of the pin side
     (x0, x1, y0, y1), _ = lcd_frame()
     zp = MASK_FRONT - MASK_PLATE_T - 0.1
@@ -459,6 +443,25 @@ def dummies(hat_gap=HAT_GAP):
                          box(cx - 8.0, cx + 8.0, yb1 - 1.0, yb1 + 3.5, zf - 3.5, zf - 1.0),     # flat leaves upwards
                          box(cx - 8.0, cx + 8.0, yb1 + 0.5, yb1 + 3.5, zf - 25.0, zf - 3.5)])   # and bends back
     return d
+
+
+def speaker_boxes(s, dx=0.0):
+    """Speaker box and its assumed ear zone (3 mm at the back, 100 x 45), seated; dx moves it along x."""
+    def mx(x0, x1):
+        return (x0, x1) if s > 0 else (-x1, -x0)
+    xa, xb = mx(WALL_IN - 0.1 - SPK_T, WALL_IN - 0.1)
+    ea, eb = mx(WALL_IN - SPK_T, WALL_IN - SPK_T + 3.0)
+    return [box(xa + dx, xb + dx, SPK_YC - SPK_L / 2, SPK_YC + SPK_L / 2, SPK_ZC - SPK_W / 2, SPK_ZC + SPK_W / 2),
+            box(ea + dx, eb + dx, SPK_YC - 50.0, SPK_YC + 50.0, SPK_ZC - 22.5, SPK_ZC + 22.5)]
+
+
+def insertion_sweeps():
+    """Volume each speaker crosses going 25 mm sideways into its cradle (each box hulled separately)."""
+    out = {}
+    for s, name in ((1, "speaker_r"), (-1, "speaker_l")):
+        seated, start = speaker_boxes(s), speaker_boxes(s, dx=-25.0 * s)
+        out[name] = union([Manifold.batch_hull([a, b]) for a, b in zip(seated, start)])
+    return out
 
 
 def overlap(a, b):
@@ -499,6 +502,8 @@ def check_fit(parts, face_tm, report):
                 if v > 0.01:
                     res[f"{a} vs {b}"] = round(v, 2)
         checks[tag] = res
+    for k, m in insertion_sweeps().items():
+        checks.setdefault("speaker insertion", {})[f"{k} sweep vs shell"] = round(overlap(m, shell), 2)
     new_parts = {k: v for k, v in parts.items() if k in ("screen_mask", "button_retainer_left",
                                                          "button_retainer_right", "_face_addons")}
     for k, m in new_parts.items():
