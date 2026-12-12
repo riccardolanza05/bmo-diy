@@ -1,0 +1,304 @@
+{
+  "splice": {
+    "z": -50.0,
+    "extra_depth": 10.0
+  },
+  "button_centres": {
+    "dpad": [
+      -34.75000335172043,
+      -39.000000860262425
+    ],
+    "buttontriangle": [
+      18.085576550093673,
+      -36.09664174805996
+    ],
+    "buttoncircle": [
+      47.581903636455536,
+      -42.09370166063309
+    ],
+    "buttonbigcircle": [
+      24.334901294463805,
+      -61.32710384497509
+    ]
+  },
+  "retainers": {
+    "pegs": [
+      [
+        -43.44438861196088,
+        -48.28831341908265
+      ],
+      [
+        -43.44438850918165,
+        -30.303859550721384
+      ],
+      [
+        36.46656017487916,
+        -61.30277232221279
+      ],
+      [
+        48.03648646661071,
+        -29.78395483040942
+      ]
+    ],
+    "shoulder_z": -6.499999999999995
+  },
+  "fit": {
+    "hat_gap_11": {
+      "pi vs shell": 0.0,
+      "pi vs mask": 0.0,
+      "pi vs face add-ons": 0.0,
+      "pi vs retainers": 0.0,
+      "pi in faceplate (points)": 0,
+      "hat vs shell": 0.0,
+      "hat vs mask": 0.0,
+      "hat vs face add-ons": 0.0,
+      "hat vs retainers": 0.0,
+      "hat in faceplate (points)": 0,
+      "dupont vs shell": 0.0,
+      "dupont vs mask": 0.0,
+      "dupont vs face add-ons": 0.0,
+      "dupont vs retainers": 0.0,
+      "dupont in faceplate (points)": 0,
+      "usb_plug vs shell": 0.0,
+      "usb_plug vs mask": 0.0,
+      "usb_plug vs face add-ons": 0.0,
+      "usb_plug vs retainers": 0.0,
+      "usb_plug in faceplate (points)": 0,
+      "usb_cable vs shell": 0.0,
+      "usb_cable vs mask": 0.0,
+      "usb_cable vs face add-ons": 0.0,
+      "usb_cable vs retainers": 0.0,
+      "usb_cable in faceplate (points)": 0,
+      "csi_flat vs shell": 0.0,
+      "csi_flat vs mask": 0.0,
+      "csi_flat vs face add-ons": 0.0,
+      "csi_flat vs retainers": 0.0,
+      "csi_flat in faceplate (points)": 0,
+      "speaker_r vs shell": 0.0,
+      "speaker_r vs mask": 0.0,
+      "speaker_r vs face add-ons": 0.0,
+      "speaker_r vs retainers": 0.0,
+      "speaker_r in faceplate (points)": 0,
+      "speaker_l vs shell": 0.0,
+      "speaker_l vs mask": 0.0,
+      "speaker_l vs face add-ons": 0.0,
+      "speaker_l vs retainers": 0.0,
+      "speaker_l in faceplate (points)": 0,
+      "lcd vs shell": 0.0,
+      "lcd vs mask": 0.0,
+      "lcd vs face add-ons": 0.0,
+      "lcd vs retainers": 0.0,
+      "lcd in faceplate (points)": 0,
+      "camera vs shell": 0.0,
+      "camera vs mask": 0.0,
+      "camera vs face add-ons": 0.0,
+      "camera vs retainers": 0.0,
+      "camera in faceplate (points)": 0
+    },
+    "hat_gap_20": {
+      "pi vs shell": 0.0,
+      "pi vs mask": 0.0,
+      "pi vs face add-ons": 0.0,
+      "pi vs retainers": 0.0,
+      "pi in faceplate (points)": 0,
+      "hat vs shell": 0.0,
+      "hat vs mask": 0.0,
+      "hat vs face add-ons": 0.0,
+      "hat vs retainers": 0.0,
+      "hat in faceplate (points)": 0,
+      "dupont vs shell": 0.0,
+      "dupont vs mask": 0.0,
+      "dupont vs face add-ons": 0.0,
+      "dupont vs retainers": 0.0,
+      "dupont in faceplate (points)": 0,
+      "usb_plug vs shell": 0.0,
+      "usb_plug vs mask": 0.0,
+      "usb_plug vs face add-ons": 0.0,
+      "usb_plug vs retainers": 0.0,
+      "usb_plug in faceplate (points)": 0,
+      "usb_cable vs shell": 0.0,
+      "usb_cable vs mask": 0.0,
+      "usb_cable vs face add-ons": 0.0,
+      "usb_cable vs retainers": 0.0,
+      "usb_cable in faceplate (points)": 0,
+      "csi_flat vs shell": 0.0,
+      "csi_flat vs mask": 0.0,
+      "csi_flat vs face add-ons": 0.0,
+      "csi_flat vs retainers": 0.0,
+      "csi_flat in faceplate (points)": 0,
+      "speaker_r vs shell": 0.0,
+      "speaker_r vs mask": 0.0,
+      "speaker_r vs face add-ons": 0.0,
+      "speaker_r vs retainers": 0.0,
+      "speaker_r in faceplate (points)": 0,
+      "speaker_l vs shell": 0.0,
+      "speaker_l vs mask": 0.0,
+      "speaker_l vs face add-ons": 0.0,
+      "speaker_l vs retainers": 0.0,
+      "speaker_l in faceplate (points)": 0,
+      "lcd vs shell": 0.0,
+      "lcd vs mask": 0.0,
+      "lcd vs face add-ons": 0.0,
+      "lcd vs retainers": 0.0,
+      "lcd in faceplate (points)": 0,
+      "camera vs shell": 0.0,
+      "camera vs mask": 0.0,
+      "camera vs face add-ons": 0.0,
+      "camera vs retainers": 0.0,
+      "camera in faceplate (points)": 0
+    },
+    "speaker insertion": {
+      "speaker_r sweep vs shell": 0.0,
+      "speaker_l sweep vs shell": 0.0
+    },
+    "new parts": {
+      "screen_mask vs shell": 0.0,
+      "_face_addons vs shell": 0.0,
+      "button_retainer_left vs shell": 0.0,
+      "button_retainer_right vs shell": 0.0,
+      "mask vs face add-ons": 0.0,
+      "mask in faceplate (points)": 0,
+      "retainers in faceplate (points)": 0
+    }
+  },
+  "fit_problems": [],
+  "parts": {
+    "body": {
+      "watertight": true,
+      "volume_cm3": 205.3,
+      "bounds": [
+        [
+          -70.0,
+          -89.0,
+          -71.0
+        ],
+        [
+          70.0,
+          89.0,
+          -1.0
+        ]
+      ]
+    },
+    "hatch_door": {
+      "watertight": true,
+      "volume_cm3": 20.86,
+      "bounds": [
+        [
+          -52.75,
+          -71.5,
+          -69.5
+        ],
+        [
+          52.75,
+          -6.0,
+          -60.5
+        ]
+      ]
+    },
+    "hatch_frame": {
+      "watertight": true,
+      "volume_cm3": 7.51,
+      "bounds": [
+        [
+          -55.9,
+          -74.65,
+          -71.0
+        ],
+        [
+          55.9,
+          -2.85,
+          -64.0
+        ]
+      ]
+    },
+    "screen_mask": {
+      "watertight": true,
+      "volume_cm3": 13.04,
+      "bounds": [
+        [
+          -54.55,
+          -0.7,
+          -10.6
+        ],
+        [
+          54.55,
+          78.0,
+          2.0
+        ]
+      ]
+    },
+    "face_mask_bosses": {
+      "watertight": true,
+      "volume_cm3": 0.65,
+      "bounds": [
+        [
+          -43.0,
+          -0.2,
+          -9.1
+        ],
+        [
+          43.0,
+          77.5,
+          -2.7
+        ]
+      ]
+    },
+    "face_camera_pocket": {
+      "watertight": true,
+      "volume_cm3": 0.82,
+      "bounds": [
+        [
+          24.55,
+          -26.2,
+          -9.0
+        ],
+        [
+          52.95,
+          3.5,
+          -2.7
+        ]
+      ]
+    },
+    "button_retainer_left": {
+      "watertight": true,
+      "volume_cm3": 0.69,
+      "bounds": [
+        [
+          -46.44,
+          -51.29,
+          -8.8
+        ],
+        [
+          -30.25,
+          -27.3,
+          -3.3
+        ]
+      ]
+    },
+    "button_retainer_right": {
+      "watertight": true,
+      "volume_cm3": 1.36,
+      "bounds": [
+        [
+          15.09,
+          -66.33,
+          -8.8
+        ],
+        [
+          51.08,
+          -26.78,
+          -3.3
+        ]
+      ]
+    }
+  },
+  "slivers_removed": {
+    "legs": 5,
+    "text": 2
+  },
+  "constants": {
+    "usb_x": 21.9,
+    "pi_underside_z": -60.5,
+    "back_inner_z": -64.3
+  }
+}

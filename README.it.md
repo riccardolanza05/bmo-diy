@@ -11,7 +11,7 @@ Raspberry Pi 3 A+. Gli parli, ti risponde a voce, ti mostra una faccia animata e
 |---|---|
 | **Elettronica** | ✅ Completa, montata e collaudata |
 | **Software** | ✅ Completo, in funzione sul Raspberry Pi |
-| **Scocca stampata in 3D** | 🚧 Da realizzare: è l'ultima parte che manca ([guida](docs/stampa-3d.md)) |
+| **Scocca stampata in 3D** | ✅ Pronta da stampare, non ancora provata ([`case/`](case/), [guida](docs/stampa-3d.md)) |
 
 ## Cosa sa fare
 
@@ -116,11 +116,14 @@ Queste parti **non** sono coperte dalla licenza MIT:
   esplicita, e raffigurano il personaggio. Sono qui solo come anteprima; l'arte completa della faccia non è in questo
   repository.
 - **I video dimostrativi in [`docs/demo/`](docs/demo/).** Mostrano il personaggio e l'arte della faccia.
+- **I file 3D della scocca in [`case/`](case/)** (STL e 3MF). Derivano dal
+  [modello di BMO di brenpoly](https://www.printables.com/model/1582055) e hanno licenza
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), come l'originale. Gli script in `case/src/` sono MIT.
 - **I modelli della wake word** in [`bmo-core/modelli-wake-word/`](bmo-core/modelli-wake-word/) (`bmo1.onnx`,
   `bmo2.onnx`). Sono addestrati con la pipeline di [openWakeWord](https://github.com/dscripka/openWakeWord), i cui
   dataset di sfondo e negativi comprendono dataset non commerciali: usali solo per scopi personali e non commerciali.
 - **I suoni inclusi** in [`bmo-core/src/bmo_core/audio/`](bmo-core/src/bmo_core/audio/) sono di terzi, con licenza
   CC0 1.0 ([dettagli](bmo-core/src/bmo_core/audio/LICENZE.md)).
 - **Software, modelli di IA, servizi e modelli 3D di terze parti** usati o citati dal progetto (Gemini, edge-tts,
-  openWakeWord, yt-dlp, le scocche di Printables, …) non fanno parte di questo repository e restano soggetti alle
+  openWakeWord, yt-dlp, altre scocche di Printables, …) non fanno parte di questo repository e restano soggetti alle
   proprie licenze e condizioni, elencate nei [riferimenti](docs/riferimenti.md).
